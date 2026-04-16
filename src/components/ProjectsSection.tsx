@@ -1,6 +1,8 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { SectionHeading } from "./SectionHeading";
 import { ExternalLink } from "lucide-react";
+import { Dialog, DialogContent } from "@/components/ui/dialog";
 
 const projects = [
   {
@@ -54,6 +56,8 @@ const projects = [
 ];
 
 export function ProjectsSection() {
+  const [selectedImage, setSelectedImage] = useState<{ src: string; alt: string } | null>(null);
+
   return (
     <section id="projects" className="py-24 px-6 bg-gradient-surface">
       <div className="max-w-6xl mx-auto">
@@ -69,7 +73,10 @@ export function ProjectsSection() {
               transition={{ duration: 0.5, delay: i * 0.08 }}
               className="bg-card border border-border rounded-2xl overflow-hidden hover:border-primary/30 transition-all group"
             >
-              <div className="aspect-video overflow-hidden bg-secondary">
+              <div
+                className="aspect-video overflow-hidden bg-secondary cursor-pointer"
+                onClick={() => setSelectedImage({ src: project.image, alt: project.title })}
+              >
                 <img
                   src={project.image}
                   alt={project.title}
@@ -100,6 +107,18 @@ export function ProjectsSection() {
           ))}
         </div>
       </div>
+
+      <Dialog open={!!selectedImage} onOpenChange={() => setSelectedImage(null)}>
+        <DialogContent className="max-w-[90vw] max-h-[90vh] p-2 bg-background/95 border-border">
+          {selectedImage && (
+            <img
+              src={selectedImage.src}
+              alt={selectedImage.alt}
+              className="w-full h-full object-contain max-h-[85vh] rounded-lg"
+            />
+          )}
+        </DialogContent>
+      </Dialog>
     </section>
   );
 }

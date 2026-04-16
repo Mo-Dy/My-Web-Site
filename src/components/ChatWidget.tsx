@@ -10,7 +10,7 @@ interface Message {
 const STORAGE_KEY = "portfolio_chat_history";
 
 // ضع هنا رابط الباك إند الحقيقي على Render
-const CHAT_ENDPOINT = "https://your-backend-name.onrender.com/chat";
+const CHAT_ENDPOINT = "http://127.0.0.1:8000/chat";
 
 function loadHistory(): Message[] {
   try {
